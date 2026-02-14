@@ -1,7 +1,8 @@
 
 .data
 
-msgk: .asciiz "K = "
+msgk1: .asciiz "====================== k="
+msgk2: .asciiz " ======================\n"
 msga: .asciiz "A = [ "
 msgb: .asciiz "B = [ "
 msgc: .asciiz "C = [ "
@@ -14,7 +15,7 @@ B:  .word 112, 52, 1, 2
     .word 6, 62, 8, 2
     .word 6, 4, 47, -3
 
-C: .space 16                    # Same as A space for vector matrix mult
+C: .word 0, 0, 0, 0                    # Same as A space for vector matrix mult
 
 .text                           # what does this mean?
 .globl main                     # what does this mean?
@@ -82,12 +83,16 @@ li t0, 0        # j=0 for the print loop
 
 ##### Print K #####
 li a0, 4            # syscall print asciiz?
-la a1, msgk
+la a1, msgk1
 ecall
 
 lw t6, k
 li a0, 1            # print int
 mv a1, t6           # COPY address dont load address
+ecall
+
+li a0, 4            # syscall print asciiz
+la a1, msgk2
 ecall
 
 li a0, 11           # print char
